@@ -1,0 +1,1249 @@
+/* ================================================================
+   FERJACINTO STUDIOS — Stylesheet
+   Organizado por: Reset → Variáveis → Layout → Componentes → Páginas → Responsivo
+================================================================ */
+
+
+/* ================================================================
+   1. RESET GLOBAL
+================================================================ */
+
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* ================================================================
+   2. VARIÁVEIS CSS (Design Tokens)
+   Centraliza todas as cores, fontes e tamanhos.
+   Mudar uma variável afecta o site inteiro.
+================================================================ */
+
+:root {
+    /* Cores */
+    --gold:      #e8b011;
+    --gold-dim:  rgba(232, 176, 17, 0.15);
+    --ink:       #0c1a22;
+    --ink-mid:   #132330;
+    --ink-light: #1a3040;
+    --white:     #f4f0e8;
+    --muted:     #7a8d96;
+
+    /* Altura do header fixo */
+    --header-h: 72px;
+
+    /* Fontes */
+    --fd: 'Bebas Neue', sans-serif;   /* Display — títulos grandes */
+    --fb: 'DM Sans', sans-serif;      /* Body — texto corrido */
+    --fm: 'Space Mono', monospace;    /* Mono — labels, botões, tags */
+}
+
+
+/* ================================================================
+   3. BASE
+================================================================ */
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--fb);
+    background: var(--ink);
+    color: var(--white);
+    overflow-x: hidden;
+    cursor: none; /* Cursor padrão substituído pelo cursor customizado */
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Scrollbar personalizada */
+::-webkit-scrollbar        { width: 4px; }
+::-webkit-scrollbar-track  { background: var(--ink); }
+::-webkit-scrollbar-thumb  { background: rgba(232, 176, 17, 0.4); border-radius: 2px; }
+
+
+/* ================================================================
+   4. CURSOR PERSONALIZADO
+   Dois elementos sobrepostos:
+   - .cursor      → ponto dourado (segue o rato instantaneamente)
+   - .cursor-ring → anel dourado (segue com atraso suave via JS)
+================================================================ */
+
+.cursor {
+    width: 10px;
+    height: 10px;
+    background: var(--gold);
+    border-radius: 50%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    mix-blend-mode: difference;
+}
+
+.cursor-ring {
+    width: 36px;
+    height: 36px;
+    border: 1.5px solid var(--gold);
+    border-radius: 50%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    opacity: 0.6;
+}
+
+/* Estado expandido — activado por JS ao passar em links/botões */
+.cursor.big      { width: 18px; height: 18px; }
+.cursor-ring.big { width: 60px; height: 60px; opacity: 0.3; }
+
+
+/* ================================================================
+   5. LAYOUT UTILITÁRIO
+================================================================ */
+
+/* Container centrado com padding responsivo */
+.container {
+    width: 100%;
+    max-width: 1340px;
+    margin: 0 auto;
+    padding: 0 clamp(1.25rem, 5vw, 3rem);
+}
+
+/* Padding padrão para todas as secções */
+.sec { padding: clamp(4rem, 10vw, 8rem) 0; }
+
+/* Fundo alternado para separar secções visualmente */
+.bg-mid { background: var(--ink-mid); }
+
+
+/* ================================================================
+   6. HEADER & NAVEGAÇÃO
+================================================================ */
+
+header {
+    height: var(--header-h);
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 500;
+    border-bottom: 1px solid transparent;
+    transition: background 0.4s, border-color 0.4s;
+}
+
+/* Activo via JS quando scrollY > 40px */
+header.scrolled {
+    background: rgba(12, 26, 34, 0.93);
+    backdrop-filter: blur(16px);
+    border-bottom-color: rgba(232, 176, 17, 0.2);
+}
+
+/* Flex interno do header */
+.hc {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+}
+
+.logo img { width: 150px; }
+
+/* Lista de links de navegação */
+.nav-list {
+    display: flex;
+    list-style: none;
+    gap: clamp(1rem, 2.5vw, 2.5rem);
+}
+
+.nav-list a {
+    font-family: var(--fm);
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    position: relative;
+    padding-bottom: 2px;
+    transition: color 0.2s;
+}
+
+/* Linha dourada que aparece por baixo do link no hover */
+.nav-list a::after {
+    content: '';
+    position: absolute;
+    bottom: -2px; left: 0;
+    width: 0;
+    height: 1px;
+    background: var(--gold);
+    transition: width 0.3s;
+}
+
+.nav-list a:hover            { color: var(--gold); }
+.nav-list a:hover::after     { width: 100%; }
+
+/* Botão "Contato" com borda dourada */
+.btn-nav a {
+    font-family: var(--fm);
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+    text-decoration: none;
+    border: 1px solid var(--gold);
+    padding: 0.5rem 1.3rem;
+    border-radius: 2px;
+    transition: background 0.25s, color 0.25s;
+}
+
+.btn-nav a:hover {
+    background: var(--gold);
+    color: var(--ink);
+}
+
+/* Botão hambúrguer — escondido em desktop, visível em mobile */
+.menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--gold);
+    font-size: 1.5rem;
+    cursor: pointer;
+    z-index: 600;
+}
+
+/* Overlay escuro por trás do menu mobile aberto */
+.m-ov {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(12, 26, 34, 0.8);
+    z-index: 450;
+}
+.m-ov.on { display: block; }
+
+
+/* ================================================================
+   7. HERO
+================================================================ */
+
+.hero {
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    padding-top: var(--header-h);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Grade decorativa subtil no fundo */
+.hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(232, 176, 17, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(232, 176, 17, 0.04) 1px, transparent 1px);
+    background-size: 80px 80px;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 40%, transparent 100%);
+}
+
+/* Grid: texto à esquerda | foto à direita */
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: clamp(2rem, 6vw, 6rem);
+    padding: clamp(3rem, 8vh, 6rem) 0;
+    width: 100%;
+}
+
+/* Label "// Ferjacinto Studios" acima do título */
+.hero-lbl {
+    font-family: var(--fm);
+    font-size: 0.72rem;
+    color: var(--gold);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.hero-lbl::before {
+    content: '';
+    width: 32px;
+    height: 1px;
+    background: var(--gold);
+    flex-shrink: 0;
+}
+
+/* Título principal H1 */
+h1.hero-main {
+    font-family: var(--fd);
+    font-size: clamp(3.5rem, 10vw, 8.5rem);
+    line-height: 0.92;
+    text-transform: uppercase;
+}
+
+h1.hero-main .g {
+    color: var(--gold);
+    display: block;
+    font-size: clamp(2.8rem, 8vw, 7rem);
+}
+
+/* Parágrafo descritivo */
+.hero-desc {
+    font-size: clamp(0.95rem, 2vw, 1.1rem);
+    color: var(--muted);
+    max-width: 440px;
+    line-height: 1.65;
+    margin: 2rem 0 2.5rem;
+    font-weight: 300;
+}
+
+/* Grupo de botões CTA */
+.hero-cta {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+
+/* Botão primário: fundo dourado */
+.btn-p {
+    font-family: var(--fm);
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink);
+    background: var(--gold);
+    text-decoration: none;
+    padding: 0.85rem 2.2rem;
+    border-radius: 2px;
+    display: inline-block;
+    transition: opacity 0.25s, transform 0.25s;
+}
+
+.btn-p:hover {
+    opacity: 0.85;
+    transform: translateY(-1px);
+}
+
+/* Botão ghost: só texto */
+.btn-g {
+    font-family: var(--fm);
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.25s;
+}
+
+.btn-g:hover { color: var(--white); }
+
+/* Indicador de scroll no fundo do hero */
+.scroll-h {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--fm);
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+    text-transform: uppercase;
+}
+
+/* Linha animada que pulsa abaixo do texto "Scroll" */
+.scroll-h::after {
+    content: '';
+    width: 1px;
+    height: 48px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: ph 2s infinite;
+}
+
+@keyframes ph {
+    0%, 100% { opacity: 0.3; }
+    50%       { opacity: 1; }
+}
+
+/* Moldura circular da foto */
+.foto-frame {
+    width: clamp(200px, 22vw, 320px);
+    height: clamp(200px, 22vw, 320px);
+    position: relative;
+}
+
+/* Anel decorativo que roda lentamente à volta da foto */
+.foto-frame::before {
+    content: '';
+    position: absolute;
+    inset: -8px;
+    border: 1px solid rgba(232, 176, 17, 0.25);
+    border-radius: 50%;
+    animation: sp 12s linear infinite;
+}
+
+@keyframes sp {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+}
+
+/* Imagem circular */
+.foto-c {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--gold);
+    box-shadow: 0 0 60px rgba(232, 176, 17, 0.2);
+}
+
+/* Badge "7+ Anos" sobreposto na foto */
+.hero-bdg {
+    position: absolute;
+    bottom: -1.5rem;
+    left: -1.5rem;
+    background: var(--ink-mid);
+    border: 1px solid var(--gold-dim);
+    padding: 0.9rem 1.2rem;
+}
+
+.bdg-n {
+    font-family: var(--fd);
+    font-size: 2.2rem;
+    line-height: 1;
+    color: var(--gold);
+}
+
+.bdg-l {
+    font-family: var(--fm);
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 0.25rem;
+}
+
+
+/* ================================================================
+   8. MARQUEE (Faixa animada de serviços)
+================================================================ */
+
+.mqw {
+    border-top: 1px solid rgba(232, 176, 17, 0.15);
+    border-bottom: 1px solid rgba(232, 176, 17, 0.15);
+    padding: 0.9rem 0;
+    overflow: hidden;
+    background: var(--ink-mid);
+}
+
+/* O conteúdo está duplicado no HTML para criar loop sem saltos */
+.mqt {
+    display: flex;
+    gap: 4rem;
+    white-space: nowrap;
+    animation: mq 22s linear infinite;
+}
+
+@keyframes mq {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+}
+
+.mqi {
+    font-family: var(--fd);
+    font-size: 1.1rem;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    flex-shrink: 0;
+}
+
+/* Ponto separador dourado entre itens */
+.md {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--gold);
+    flex-shrink: 0;
+}
+
+
+/* ================================================================
+   9. TÍTULOS DE SECÇÃO (Comuns a todas as secções)
+================================================================ */
+
+/* Label pequena antes do título ("// Projetos") */
+.eyebrow {
+    font-family: var(--fm);
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.eyebrow::before {
+    content: '';
+    width: 24px;
+    height: 1px;
+    background: var(--gold);
+    flex-shrink: 0;
+}
+
+/* Título grande de cada secção */
+.sec-title {
+    font-family: var(--fd);
+    font-size: clamp(2.8rem, 7vw, 5rem);
+    line-height: 0.95;
+    text-transform: uppercase;
+}
+
+
+/* ================================================================
+   10. QUEM SOMOS
+================================================================ */
+
+/* Grid: texto à esquerda | estatísticas à direita */
+.about-wr {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(3rem, 8vw, 8rem);
+    align-items: center;
+}
+
+.about-t p {
+    font-size: clamp(0.95rem, 2vw, 1.05rem);
+    color: var(--muted);
+    line-height: 1.75;
+    font-weight: 300;
+    margin-bottom: 1.25rem;
+}
+
+.about-t p strong {
+    color: var(--white);
+    font-weight: 600;
+}
+
+/* Grid 2×2 de estatísticas */
+.st-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5px;
+    background: rgba(232, 176, 17, 0.1);
+    border: 1.5px solid rgba(232, 176, 17, 0.1);
+}
+
+.st-b {
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+    background: var(--ink-mid);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Barra lateral dourada que sobe ao hover */
+.st-b::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px;
+    height: 0;
+    background: var(--gold);
+    transition: height 0.6s;
+}
+
+.st-b:hover::before { height: 100%; }
+
+.st-n {
+    font-family: var(--fd);
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    line-height: 1;
+    color: var(--gold);
+}
+
+.st-l {
+    font-family: var(--fm);
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 0.4rem;
+}
+
+
+/* ================================================================
+   11. OBJETIVO DA PROPOSTA
+================================================================ */
+
+.prop-box {
+    padding: clamp(3rem, 7vw, 6rem);
+    border: 1px solid rgba(232, 176, 17, 0.12);
+    background: var(--ink-mid);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Texto decorativo gigante no fundo */
+.prop-box::before {
+    content: 'OBJETIVO';
+    position: absolute;
+    top: -0.1em; right: -0.05em;
+    font-family: var(--fd);
+    font-size: clamp(5rem, 15vw, 12rem);
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(232, 176, 17, 0.05);
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+}
+
+.prop-box p {
+    font-size: clamp(0.9rem, 2vw, 1.05rem);
+    color: var(--muted);
+    line-height: 1.75;
+    max-width: 780px;
+    font-weight: 300;
+}
+
+.prop-box p + p { margin-top: 1rem; }
+
+
+/* ================================================================
+   12. PROJETOS
+================================================================ */
+
+/* Cabeçalho: título à esquerda | número decorativo à direita */
+.sec-hd {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: clamp(2.5rem, 6vw, 4.5rem);
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+
+/* Número "03" apenas com contorno */
+.sec-cnt {
+    font-family: var(--fd);
+    font-size: 6rem;
+    line-height: 1;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(232, 176, 17, 0.2);
+    user-select: none;
+}
+
+/* Grid responsivo de cards */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+    gap: 1.5px;
+    background: rgba(232, 176, 17, 0.1);
+    border: 1.5px solid rgba(232, 176, 17, 0.1);
+}
+
+/* Card de projecto */
+.project-item {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 4/3;
+    cursor: pointer;
+    background: var(--ink-mid);
+}
+
+/* Imagem com zoom e saturação no hover */
+.project-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.85) saturate(0.9);
+    transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94), filter 0.5s;
+}
+
+.project-item:hover img {
+    transform: scale(1.06);
+    filter: brightness(1) saturate(1.1);
+}
+
+/* Gradiente escuro sobre a imagem com as infos do projecto */
+.p-ov {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(160deg, transparent 30%, rgba(12, 26, 34, 0.96) 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: clamp(1.2rem, 3vw, 2rem);
+}
+
+/* Número decorativo no canto superior direito */
+.p-num {
+    position: absolute;
+    top: 1.25rem; right: 1.25rem;
+    font-family: var(--fd);
+    font-size: 3rem;
+    line-height: 1;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(232, 176, 17, 0.25);
+    transition: -webkit-text-stroke-color 0.3s;
+}
+
+.project-item:hover .p-num {
+    -webkit-text-stroke-color: rgba(232, 176, 17, 0.6);
+}
+
+.p-cat {
+    font-family: var(--fm);
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+}
+
+.p-tit {
+    font-family: var(--fd);
+    font-size: clamp(1.4rem, 3vw, 1.9rem);
+    line-height: 1.05;
+    text-transform: uppercase;
+}
+
+.p-sub {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-top: 0.35rem;
+}
+
+/* Seta circular no canto inferior direito — aparece ao hover */
+.p-arr {
+    position: absolute;
+    bottom: 1.5rem; right: 1.5rem;
+    width: 36px; height: 36px;
+    border: 1px solid rgba(232, 176, 17, 0.4);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold);
+    font-size: 0.75rem;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.3s, transform 0.3s;
+}
+
+.project-item:hover .p-arr {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* ================================================================
+   13. COMO FUNCIONA O PROCESSO
+================================================================ */
+
+/* Grid de 4 colunas (os 4 passos) */
+.proc-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5px;
+    background: rgba(232, 176, 17, 0.12);
+    border: 1.5px solid rgba(232, 176, 17, 0.12);
+    margin-top: clamp(2.5rem, 6vw, 4rem);
+}
+
+/* Card de cada passo */
+.pc {
+    background: var(--ink);
+    padding: clamp(1.5rem, 3vw, 2.2rem);
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+}
+
+.pc:hover { background: var(--ink-light); }
+
+/* Barra dourada que desliza da esquerda no hover */
+.pc::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s;
+}
+
+.pc:hover::before { transform: scaleX(1); }
+
+/* Número decorativo "01", "02"... */
+.pc-n {
+    font-family: var(--fd);
+    font-size: 4rem;
+    line-height: 1;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(232, 176, 17, 0.2);
+    margin-bottom: 1rem;
+    display: block;
+}
+
+/* Título do passo */
+.pc-t {
+    font-size: clamp(1rem, 2vw, 1.1rem);
+    font-weight: 600;
+    color: var(--white);
+    line-height: 1.3;
+}
+
+.pc-t span { color: var(--gold); }
+
+/* Corpo de texto */
+.pc-b {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-top: 1rem;
+    font-weight: 300;
+}
+
+.pc-b ul { list-style: none; margin-top: 0.5rem; }
+
+/* Bullet dourado customizado */
+.pc-b ul li {
+    padding-left: 1rem;
+    position: relative;
+    margin-bottom: 0.3rem;
+}
+
+.pc-b ul li::before {
+    content: '·';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-size: 1.2rem;
+    line-height: 1.3;
+}
+
+.pc-b p { margin-top: 0.75rem; }
+
+/* Timeline 1→2→3→4 com linha tracejada */
+.tl {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2.5rem;
+    padding: 0 2rem;
+}
+
+.tl-n {
+    width: 40px; height: 40px;
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--fd);
+    font-size: 1.2rem;
+    color: var(--gold);
+    flex-shrink: 0;
+    background: var(--ink-mid);
+}
+
+.tl-l {
+    flex: 1;
+    height: 1px;
+    background: repeating-linear-gradient(
+        90deg,
+        var(--gold) 0, var(--gold) 4px,
+        transparent 4px, transparent 12px
+    );
+    opacity: 0.35;
+}
+
+
+/* ================================================================
+   14. PACOTES & SERVIÇOS
+================================================================ */
+
+/* Lista vertical de pacotes */
+.pk-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5px;
+    background: rgba(232, 176, 17, 0.1);
+    border: 1.5px solid rgba(232, 176, 17, 0.1);
+    margin-top: clamp(2.5rem, 6vw, 4rem);
+}
+
+/* Linha de cada pacote */
+.pk-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 2rem;
+    background: var(--ink-mid);
+    padding: clamp(1.5rem, 3vw, 2.2rem) clamp(1.5rem, 3vw, 2.5rem);
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+}
+
+.pk-row:hover { background: var(--ink-light); }
+
+/* Barra lateral dourada no hover */
+.pk-row::after {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--gold);
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform 0.4s;
+}
+
+.pk-row:hover::after { transform: scaleY(1); }
+
+/* Cabeçalho: nome + tag */
+.pk-hd {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.pk-nome { font-size: clamp(1rem, 2vw, 1.2rem); font-weight: 700; color: var(--white); }
+.pk-nome span { color: var(--gold); }
+
+/* Tag de categoria */
+.pk-tag {
+    font-family: var(--fm);
+    font-size: 0.55rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    background: var(--gold-dim);
+    color: var(--gold);
+    border: 1px solid rgba(232, 176, 17, 0.3);
+    padding: 0.2rem 0.6rem;
+    border-radius: 2px;
+}
+
+/* Variante "Mais Popular" com fundo dourado sólido */
+.pk-tag.hot {
+    background: var(--gold);
+    color: var(--ink);
+    border-color: var(--gold);
+}
+
+/* Lista de itens incluídos */
+.pk-its {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.5rem;
+}
+
+.pk-its li {
+    font-size: 0.82rem;
+    color: var(--muted);
+    font-weight: 300;
+    display: flex;
+    align-items: baseline;
+    gap: 0.4rem;
+}
+
+.pk-its li::before {
+    content: '·';
+    color: var(--gold);
+    font-size: 1.1rem;
+    flex-shrink: 0;
+}
+
+/* Coluna de preço à direita */
+.pk-pr { text-align: right; flex-shrink: 0; }
+
+.pr-v {
+    font-family: var(--fd);
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1;
+    color: var(--gold);
+    white-space: nowrap;
+}
+
+.pr-l {
+    font-family: var(--fm);
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-top: 0.3rem;
+}
+
+/* CTA abaixo dos pacotes */
+.cta-c { text-align: center; margin-top: 3rem; }
+.cta-c p { color: var(--muted); font-size: 0.9rem; margin-bottom: 1.5rem; }
+
+
+/* ================================================================
+   15. FOOTER
+================================================================ */
+
+footer {
+    background: var(--ink);
+    border-top: 1px solid rgba(232, 176, 17, 0.15);
+    padding: clamp(3rem, 7vw, 5rem) 0 2rem;
+}
+
+/* Grid: logo | redes | contacto */
+.ft-g {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: clamp(2rem, 5vw, 4rem);
+    margin-bottom: 3rem;
+}
+
+.ft-logo img { width: clamp(25px, 20vw, 25px); }
+
+.ft-tit {
+    font-family: var(--fm);
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+}
+
+/* Ícones de redes sociais */
+.soc { display: flex; gap: 1.25rem; }
+
+.soc a {
+    width: 38px; height: 38px;
+    border: 1px solid rgba(232, 176, 17, 0.2);
+    border-radius: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+    font-size: 0.85rem;
+    text-decoration: none;
+    transition: border-color 0.25s, color 0.25s, background 0.25s;
+}
+
+.soc a:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+    background: var(--gold-dim);
+}
+
+/* Links de contacto */
+.ft-lks { list-style: none; }
+.ft-lks li { margin-bottom: 0.9rem; }
+
+.ft-lks a {
+    font-size: 0.85rem;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.ft-lks a:hover { color: var(--gold); }
+
+/* Linha de copyright */
+.copy {
+    padding-top: 2rem;
+    border-top: 1px solid rgba(232, 176, 17, 0.08);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.copy span {
+    font-family: var(--fm);
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.gd { color: var(--gold); }
+
+
+/* ================================================================
+   16. MODAL (Popup de detalhe dos projectos)
+================================================================ */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 800;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+}
+
+.modal.show { display: flex; }
+
+/* Fundo escuro com blur */
+.m-bg {
+    position: fixed;
+    inset: 0;
+    background: rgba(12, 26, 34, 0.95);
+    backdrop-filter: blur(8px);
+}
+
+/* Caixa do modal */
+.m-box {
+    position: relative;
+    z-index: 1;
+    background: var(--ink-mid);
+    border: 1px solid rgba(232, 176, 17, 0.2);
+    max-width: 860px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    animation: mi 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes mi {
+    from { opacity: 0; transform: scale(0.95) translateY(16px); }
+    to   { opacity: 1; transform: none; }
+}
+
+.m-iw { overflow: hidden; aspect-ratio: 1; }
+.m-img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Coluna de detalhes */
+.m-inf {
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1rem;
+}
+
+#mCat {
+    font-family: var(--fm);
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+    text-transform: uppercase;
+}
+
+#mTit { font-family: var(--fd); font-size: clamp(1.6rem, 4vw, 2.2rem); }
+#mDes { font-size: 0.9rem; color: var(--muted); line-height: 1.7; }
+
+#mSel {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--ink);
+    font-family: var(--fm);
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    padding: 0.35rem 1rem;
+    align-self: flex-start;
+    font-weight: 700;
+}
+
+/* Botão de fechar × */
+.m-cl {
+    position: absolute;
+    top: 1rem; right: 1rem;
+    width: 36px; height: 36px;
+    border: 1px solid rgba(232, 176, 17, 0.3);
+    border-radius: 50%;
+    color: var(--muted);
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 10;
+    background: var(--ink-mid);
+    transition: border-color 0.2s, color 0.2s;
+}
+
+.m-cl:hover { border-color: var(--gold); color: var(--gold); }
+
+
+/* ================================================================
+   17. RESPONSIVO
+================================================================ */
+
+/* Tablet — 900px e abaixo */
+@media (max-width: 900px) {
+    .about-wr  { grid-template-columns: 1fr; }          /* Quem Somos: coluna única */
+    .m-box     { grid-template-columns: 1fr; }          /* Modal: coluna única */
+    .m-iw      { aspect-ratio: 16/9; }                 /* Imagem modal mais larga */
+    .ft-g      { grid-template-columns: 1fr 1fr; }     /* Footer: 2 colunas */
+    .proc-grid { grid-template-columns: 1fr 1fr; }     /* Processo: 2 colunas */
+}
+
+/* Mobile — 768px e abaixo */
+@media (max-width: 768px) {
+    .hero-grid  { grid-template-columns: 1fr; text-align: center; }
+    .hero-lbl   { justify-content: center; }
+    .hero-lbl::before { display: none; }
+    .hero-desc  { margin: 2rem auto 2.5rem; }
+    .hero-cta   { justify-content: center; }
+    .hero-foto  { display: flex; justify-content: center; }
+    .scroll-h   { display: none; }
+    .sec-hd     { flex-direction: column; align-items: flex-start; }
+
+    /* Menu desliza da direita */
+    .nav-menu {
+        position: fixed;
+        top: 0; right: -100%;
+        width: min(80%, 300px);
+        height: 100vh;
+        background: var(--ink);
+        border-left: 1px solid rgba(232, 176, 17, 0.2);
+        transition: right 0.35s;
+        z-index: 550;
+        padding: calc(var(--header-h) + 2rem) 2rem 2rem;
+        display: block;
+    }
+
+    .nav-menu.on { right: 0; }
+
+    .nav-list { flex-direction: column; gap: 1.75rem; }
+    .nav-list a { font-size: 0.9rem; color: var(--white); }
+    .btn-nav    { margin-top: 1.5rem; }
+    .menu-btn   { display: block; }
+    .ft-g       { grid-template-columns: 1fr; }
+}
+
+/* Telemóvel pequeno — 480px e abaixo */
+@media (max-width: 480px) {
+    .st-grid, .proc-grid { grid-template-columns: 1fr; }
+    .pk-row  { grid-template-columns: 1fr; }
+    .pk-pr   { text-align: left; }
+}
